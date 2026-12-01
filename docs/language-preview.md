@@ -46,7 +46,22 @@ END TRIGGER
 REPEAT 3 TIMES
     TRANSMIT "Pulse"
 END REPEAT
+
+CYCLE pulse FROM 1 TO 4
+    TRANSMIT pulse
+END CYCLE
 ```
+
+`CYCLE` walks through an inclusive range of whole numbers. It can count upward or downward, with a maximum range of 1,000 steps.
+
+## Input
+
+```ktax
+LISTEN playerName "What is your name?"
+TRANSMIT "Welcome, " + playerName
+```
+
+`LISTEN` asks for text using the browser's input prompt and stores the answer in a new anchor.
 
 ## Channels
 
@@ -113,4 +128,4 @@ The first runtime includes left/right movement, jumping, gravity, platform colli
 
 ## Current limitations
 
-The first browser preview is intentionally small. It does not yet include parameterized channels, general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, or a complete standard library. The platformer controls above are a built-in game feature; they are not yet general-purpose event syntax.
+The front-page editor is the general-purpose PULSE workspace. It supports output, anchors and groups, expressions, conditions, repetition, cycles, channels, browser text input, 2D drawing, and the early platformer runtime. The 2D stage is optional; ordinary programs do not need to create a game. The engine is still an early version: parameterized channels, general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, and a complete standard library are future work. A separate 3D scripting mode is a possible next stage, not part of this release.
