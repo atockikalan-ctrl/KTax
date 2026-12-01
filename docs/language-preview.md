@@ -34,6 +34,38 @@ SHIFT player.health TO 80
 
 Group members default to ACTIVE unless marked FIXED.
 
+## Collections and expressions
+
+Arrays store ordered values. Group values store named members.
+
+```ktax
+ANCHOR ACTIVE scores = [18, 42, 27]
+ANCHOR ACTIVE player = {name: "Nova", level: 4}
+
+APPEND scores WITH 35
+INSERT scores AT 1 VALUE 22
+REMOVE scores AT 0
+SORT scores
+REVERSE scores
+
+TRANSMIT scores[0]
+TRANSMIT player.name
+SHIFT player.level TO player.level + 1
+TRANSMIT LENGTH(scores)
+```
+
+Array indexes start at zero. Arrays can be read with `items[index]`; group members can be read with `player.name`. Arrays are mutable values, so collection commands update the existing array.
+
+Available collection commands:
+
+- `APPEND array WITH value`
+- `INSERT array AT index VALUE value`
+- `REMOVE array AT index`
+- `SORT array` (numbers sort numerically; other values sort by their text form)
+- `REVERSE array`
+
+Built-in expression functions include `LENGTH`, `NUMBER`, `TEXT`, `ROUND`, `FLOOR`, `CEILING`, `ABS`, `MIN`, `MAX`, `RANDOM`, `TYPE`, and `CONTAINS`. For example, `RANDOM(1, 10)` returns a random number in the range from 1 up to (but not including) 10.
+
 ## Conditions and repetition
 
 ```ktax
