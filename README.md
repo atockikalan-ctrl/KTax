@@ -13,6 +13,9 @@ Implemented in this first milestone:
 - `TRANSMIT` output
 - `ANCHOR ACTIVE` and `ANCHOR FIXED`
 - `ANCHOR GROUP` with fixed and active members
+- Array and group literals, indexed access, and member access
+- Collection operations: `APPEND`, `INSERT`, `REMOVE`, `REVERSE`, and `SORT`
+- Expression built-ins: `LENGTH`, `NUMBER`, `TEXT`, `ROUND`, `FLOOR`, `CEILING`, `ABS`, `MIN`, `MAX`, `RANDOM`, `TYPE`, and `CONTAINS`
 - `SHIFT`, `INCREASE`, and `DECREASE`
 - `TRIGGER`, `OTHERWISE`, and `END TRIGGER`
 - `REPEAT ... TIMES`
@@ -36,7 +39,7 @@ This is a static website. It can be deployed with GitHub Pages or Cloudflare Pag
 ## Roadmap
 
 1. Stabilize and test the language grammar and runtime.
-2. Add proper functions with parameters and return values, collections, input, and stronger errors.
+2. Add proper functions with parameters and return values, local scopes, and stronger errors.
 3. Expand graphics with animation, keyboard/mouse input, sprites, and sound.
 4. Add lesson content, challenges, project saving, and downloadable projects.
 5. Split the interpreter into maintainable modules and add automated tests.
