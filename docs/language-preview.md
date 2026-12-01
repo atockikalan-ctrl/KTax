@@ -95,15 +95,47 @@ TRANSMIT "Welcome, " + playerName
 
 `LISTEN` asks for text using the browser's input prompt and stores the answer in a new anchor.
 
-## Channels
+## Channels, parameters and return values
+
+Channels are reusable routines. They can accept arguments, use local parameters, and return a value with `REPLY`. A channel can be called with `INVOKE` or used directly inside an expression.
 
 ```ktax
-CHANNEL greet
-    TRANSMIT "Welcome"
+CHANNEL clamp(value, minimum, maximum)
+    TRIGGER value < minimum
+        REPLY minimum
+    OTHERWISE
+        TRIGGER value > maximum
+            REPLY maximum
+        OTHERWISE
+            REPLY value
+        END TRIGGER
+    END TRIGGER
 END CHANNEL
 
-INVOKE greet
+ANCHOR ACTIVE health = clamp(125, 0, 100)
+TRANSMIT health
+INVOKE clamp(50, 0, 100)
 ```
+
+Channel parameters are local to each call. A channel without `REPLY` returns NULL.
+
+## Iteration
+
+```ktax
+ANCHOR ACTIVE values = [4, 8, 12]
+ANCHOR ACTIVE index = 0
+
+WHILE index < LENGTH(values)
+    TRANSMIT values[index]
+    INCREASE index BY 1
+END WHILE
+
+EACH value IN values
+    TRANSMIT value
+END EACH
+```
+
+`WHILE` repeats while its condition is true and stops with an error after 1,000 iterations to protect the browser. `EACH` visits every item in an array or every character in text.
 
 ## Drawing
 
@@ -160,7 +192,7 @@ The first runtime includes left/right movement, jumping, gravity, platform colli
 
 ## Current limitations
 
-The front-page editor is the general-purpose PULSE workspace. It supports output, anchors and groups, expressions, conditions, repetition, cycles, channels, browser text input, 2D drawing, and the early platformer runtime. The 2D stage is optional; ordinary programs do not need to create a game. The engine is still an early version: parameterized channels, general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, and a complete standard library are future work. A separate 3D scripting mode is a possible next stage, not part of this release.
+The front-page editor is the general-purpose PULSE workspace. It supports output, anchors and groups, expressions, conditions, repetition, cycles, channels, browser text input, 2D drawing, and the early platformer runtime. The 2D stage is optional; ordinary programs do not need to create a game. The engine is still an early version: general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, and a complete standard library are future work. A separate 3D scripting mode is a possible next stage, not part of this release.
 
 
 ## Advanced 2D platformer features
