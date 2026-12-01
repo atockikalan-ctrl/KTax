@@ -131,7 +131,20 @@ LEVEL "03 — The Last Signal"
 END LEVEL
 
 START GAME`}
-];
+,
+{title:"08 — Collections & data",text:"Arrays hold lists of values. Groups hold named properties. Use APPEND, INSERT, REMOVE, SORT, and built-in functions to work with data.",code:`ANCHOR ACTIVE scores = [18, 42, 27]
+ANCHOR ACTIVE player = {name: "Nova", level: 4}
+
+APPEND scores WITH 35
+SORT scores
+
+TRANSMIT player.name
+TRANSMIT "There are " + LENGTH(scores) + " scores."
+TRANSMIT "Highest score: " + MAX(scores[0], scores[1], scores[2], scores[3])
+
+SHIFT player.level TO player.level + 1
+TRANSMIT "New level: " + player.level
+TRANSMIT "Data type: " + TYPE(scores)`}];
 const $=id=>document.getElementById(id), editor=$("code"), out=$("console"), canvas=$("stage"),ctx=canvas.getContext("2d");
 editor.value=starter;
 function log(s,cls=""){const d=document.createElement("div");d.textContent=String(s);if(cls)d.className=cls;out.appendChild(d);out.scrollTop=out.scrollHeight}
