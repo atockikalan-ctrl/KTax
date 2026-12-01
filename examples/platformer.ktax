@@ -1,0 +1,21 @@
+# Pulse Jumper — first playable KTax platformer
+# Move with A and D. Jump with SPACE. Reach the green finish marker.
+
+GAME "Pulse Jumper" SIZE 800, 450
+WORLD GRAVITY 0.65
+WORLD BACKGROUND "#111a27"
+
+PLAYER hero POSITION 55, 330 SIZE 30, 40 COLOR "#65d9e8"
+
+# The ground and floating platforms
+PLATFORM POSITION 0, 410 SIZE 800, 40 COLOR "#53677f"
+PLATFORM POSITION 190, 335 SIZE 145, 18 COLOR "#53677f"
+PLATFORM POSITION 390, 270 SIZE 145, 18 COLOR "#53677f"
+PLATFORM POSITION 585, 205 SIZE 150, 18 COLOR "#53677f"
+
+# Reach the green marker to finish the level
+GOAL POSITION 690, 155 SIZE 24, 50 COLOR "#8ee0ad"
+
+# Configure movement and launch the game
+CONTROL hero LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4 JUMP POWER 13
+START GAME
