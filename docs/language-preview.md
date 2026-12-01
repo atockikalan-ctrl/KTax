@@ -76,6 +76,41 @@ DRAW CIRCLE
 END DRAW
 ```
 
+
+## 2D platformer games
+
+The browser engine now has an early built-in platformer runtime. A game runs in the Creation Stage and responds to keyboard input.
+
+```ktax
+GAME "Pulse Jumper" SIZE 800, 450
+WORLD GRAVITY 0.65
+WORLD BACKGROUND "#111a27"
+
+PLAYER hero POSITION 55, 330 SIZE 30, 40 COLOR "#65d9e8"
+
+PLATFORM POSITION 0, 410 SIZE 800, 40 COLOR "#53677f"
+PLATFORM POSITION 190, 335 SIZE 145, 18 COLOR "#53677f"
+PLATFORM POSITION 390, 270 SIZE 145, 18 COLOR "#53677f"
+
+GOAL POSITION 690, 155 SIZE 24, 50 COLOR "#8ee0ad"
+
+CONTROL hero LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4 JUMP POWER 13
+START GAME
+```
+
+Supported game commands:
+
+- `GAME "name" SIZE width, height` creates a game stage.
+- `WORLD GRAVITY number` sets downward acceleration.
+- `WORLD BACKGROUND "color"` sets the stage background.
+- `PLAYER name POSITION x, y SIZE width, height COLOR "color"` creates the player.
+- `PLATFORM POSITION x, y SIZE width, height COLOR "color"` creates solid platforms.
+- `GOAL POSITION x, y SIZE width, height COLOR "color"` creates the finish marker.
+- `CONTROL name LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4 JUMP POWER 13` assigns controls and movement.
+- `START GAME` starts the real-time game loop.
+
+The first runtime includes left/right movement, jumping, gravity, platform collision, falling respawn, and finish detection. This is an early platformer foundation, not yet a full game engine: sprites, animation commands, sound, enemies, scrolling cameras, and custom per-frame game logic are still future work.
+
 ## Current limitations
 
-The first browser preview is intentionally small. It does not yet include parameterized channels, interactive keyboard/mouse events, sprite loading, animation timelines, sound, persistent project storage, or a complete standard library. These are planned language/runtime features, not supported syntax yet.
+The first browser preview is intentionally small. It does not yet include parameterized channels, general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, or a complete standard library. The platformer controls above are a built-in game feature; they are not yet general-purpose event syntax.
