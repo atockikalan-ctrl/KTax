@@ -23,10 +23,10 @@ button,a{font:inherit}button{cursor:pointer;color:var(--text);background:#1a2636
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">K</div><div><h1>KTAX</h1><small>THE LANGUAGE OF CREATION</small></div></div><nav class="nav"><button id="navLearn">Academy</button><button id="navEditor">Playground</button><button id="download">Save .ktax</button></nav></header>
-<section class="hero"><div class="eyebrow">A NEW WAY TO PROGRAM</div><h2>Learn a language.<br>Build anything.</h2><p>KTax is an original programming language designed for making things — from your first program to interactive art and games. Learn it here, then create right here.</p><div class="chips"><span class="chip">Original PULSE syntax</span><span class="chip">Runs in your browser</span><span class="chip">No installation</span><span class="chip">.ktax projects</span></div></section>
+<header class="top"><div class="brand"><div class="logo">K</div><div><h1>KTAX</h1><small>THE LANGUAGE OF CREATION</small></div></div><nav class="nav"><button id="navLearn">Academy</button><button id="navEditor">2D Engine</button><button id="download">Save .ktax</button></nav></header>
+<section class="hero"><div class="eyebrow">A NEW WAY TO PROGRAM</div><h2>Learn a language.<br>Build anything.</h2><p>KTax is an original, general-purpose programming language. Write logic, work with values, build reusable routines, draw graphics and create interactive 2D games — all in the editor below. The engine starts automatically when the page loads.</p><div class="chips"><span class="chip">Original PULSE syntax</span><span class="chip">General-purpose engine</span><span class="chip">2D graphics & games</span><span class="chip">No installation</span><span class="chip">.ktax projects</span></div></section>
 <section class="layout" id="playground">
-<div class="panel"><div class="panelhead"><strong>⌘ &nbsp; CODE EDITOR <span class="muted">/ main.ktax</span></strong><div class="editor-tools"><button id="reset">Reset example</button><button class="primary" id="run">▶ Run KTax</button></div></div>
+<div class="panel"><div class="panelhead"><strong>⌘ &nbsp; KTAX 2D ENGINE <span class="muted">/ main.ktax</span></strong><div class="editor-tools"><button id="reset">Reset example</button><button class="primary" id="run">▶ Run KTax</button></div></div>
 <textarea class="editor" id="code" spellcheck="false" aria-label="KTax code editor"></textarea><div class="status"><span id="runstatus">Ready · KTax browser engine</span><span id="linecount">1 line</span></div></div>
 <div class="rightcol">
 <div class="panel"><div class="panelhead"><strong>01 &nbsp; LIVE OUTPUT</strong><button id="clear">Clear</button></div><div class="console" id="console">Your program's output will appear here.</div></div>
@@ -38,22 +38,32 @@ button,a{font:inherit}button{cursor:pointer;color:var(--text);background:#1a2636
 </main>
 <script>
 "use strict";
-const starter = `TRANSMIT "Welcome to KTax!"
-TRANSMIT "Your first program is running."
+const starter = `# KTax runs general-purpose PULSE programs.
+TRANSMIT "Welcome to KTax!"
+TRANSMIT "This is your workspace. Make anything."
 
-ANCHOR ACTIVE player = "Creator"
+ANCHOR ACTIVE creator = "You"
 ANCHOR ACTIVE score = 10
 INCREASE score BY 5
 
-TRANSMIT player
-TRANSMIT score
+CHANNEL announce
+    TRANSMIT "Hello, " + creator
+    TRANSMIT "Your score is " + score
+END CHANNEL
+
+INVOKE announce
+
+CYCLE pulse FROM 1 TO 4
+    TRANSMIT "Pulse " + pulse
+END CYCLE
 
 TRIGGER score >= 15
-    TRANSMIT "Level up!"
+    TRANSMIT "Condition passed!"
 OTHERWISE
-    TRANSMIT "Keep going!"
+    TRANSMIT "Try again!"
 END TRIGGER
 
+# The 2D stage is optional: use it for graphics and games.
 CANVAS art SIZE 640, 360
 DRAW RECTANGLE
     POSITION 70, 70
@@ -125,13 +135,16 @@ function setPath(env,path,value){const parts=path.split(".");let o=env;for(let i
 function runProgram(src){let game=null;if(activeGameFrame)cancelAnimationFrame(activeGameFrame);activeGameFrame=0;if(currentGame)currentGame.running=false;currentGame=null;gameKeys.clear();gameJustPressed.clear();out.textContent="";clearStage();const env=Object.create(null),fixed=new WeakMap(),lines=src.replace(/\r/g,"").split("\n");let steps=0,halted=false;const clean=s=>s.replace(/^\s*#.*$/,"").replace(/\s+#.*$/,"").trim();function block(i,stops=[]){const cmds=[];while(i<lines.length){if(++steps>20000)throw Error("Execution limit reached (20,000 steps).");const raw=clean(lines[i]),line=i+1;i++;if(!raw)continue;const upper=raw.toUpperCase();if(stops.some(x=>upper===x||upper.startsWith(x+" ")))return{cmds,i,stop:upper};if(upper.startsWith("ANCHOR GROUP ")){const name=raw.slice(13).trim();if(!/^[A-Za-z_]\w*$/.test(name))throw Error("Line "+line+": Invalid group name");const obj=Object.create(null),members=new Set();while(i<lines.length){const r=clean(lines[i]),ln=i+1;i++;if(r.toUpperCase()==="END GROUP")break;if(!r)continue;const m=r.match(/^(?:(FIXED|ACTIVE)\s+)?([A-Za-z_]\w*)\s*=\s*(.+)$/i);if(!m)throw Error("Line "+ln+": Expected an anchor member");obj[m[2]]=expression(m[3],env);if((m[1]||"ACTIVE").toUpperCase()==="FIXED")members.add(m[2])}obj.__fixed=members;if(Object.hasOwn(env,name))throw Error("Line "+line+": Anchor already exists");env[name]=obj;continue}
 if(upper.startsWith("TRIGGER ")){const test=raw.slice(8);const yes=block(i,["OTHERWISE","END TRIGGER"]);i=yes.i;let no={cmds:[],i};if(yes.stop==="OTHERWISE"){no=block(i,["END TRIGGER"]);i=no.i}cmds.push({type:"if",test,yes:yes.cmds,no:no.cmds,line});continue}
 if(upper.startsWith("REPEAT ")){const m=raw.match(/^REPEAT\s+(.+?)\s+TIMES$/i);if(!m)throw Error("Line "+line+": Use REPEAT count TIMES");const body=block(i,["END REPEAT"]);i=body.i;cmds.push({type:"repeat",count:m[1],body:body.cmds,line});continue}
+if(upper.startsWith("CYCLE ")){const m=raw.match(/^CYCLE\s+([A-Za-z_]\w*)\s+FROM\s+(.+?)\s+TO\s+(.+)$/i);if(!m)throw Error("Line "+line+": Use CYCLE name FROM first TO last");const body=block(i,["END CYCLE"]);i=body.i;cmds.push({type:"cycle",name:m[1],from:m[2],to:m[3],body:body.cmds,line});continue}
 if(upper.startsWith("CHANNEL ")){const name=raw.slice(8).trim();const body=block(i,["END CHANNEL"]);i=body.i;env.__channels??=Object.create(null);env.__channels[name]=body.cmds;continue}
 if(upper==="END TRIGGER"||upper==="END REPEAT"||upper==="END CHANNEL"||upper==="OTHERWISE")return{cmds,i,stop:upper};
 if(upper.startsWith("DRAW ")){const shape=raw.slice(5).trim().toUpperCase();const b=block(i,["END DRAW"]);i=b.i;const props={};for(const c of b.cmds){if(c.type!=="raw")throw Error("Line "+line+": Invalid DRAW property");const m=c.raw.match(/^(POSITION|SIZE|COLOR)\s+(.+)$/i);if(!m)throw Error("Line "+c.line+": Unknown drawing property");props[m[1].toUpperCase()]=m[2]}cmds.push({type:"draw",shape,props,line});continue}
 cmds.push({type:"raw",raw,line})}return{cmds,i,stop:null}}
-function execute(cmds){for(const c of cmds){if(halted)return;if(++steps>20000)throw Error("Execution limit reached.");if(c.type==="if"){execute(expression(c.test,env)?c.yes:c.no);continue}if(c.type==="repeat"){const n=Number(expression(c.count,env));if(!Number.isInteger(n)||n<0||n>1000)throw Error("Line "+c.line+": REPEAT needs a whole number from 0 to 1000");for(let j=0;j<n&&!halted;j++)execute(c.body);continue}if(c.type==="draw"){draw(c);continue}const s=c.raw;let m;
+function execute(cmds){for(const c of cmds){if(halted)return;if(++steps>20000)throw Error("Execution limit reached.");if(c.type==="if"){execute(expression(c.test,env)?c.yes:c.no);continue}if(c.type==="repeat"){const n=Number(expression(c.count,env));if(!Number.isInteger(n)||n<0||n>1000)throw Error("Line "+c.line+": REPEAT needs a whole number from 0 to 1000");for(let j=0;j<n&&!halted;j++)execute(c.body);continue}
+if(c.type==="cycle"){const first=Number(expression(c.from,env)),last=Number(expression(c.to,env));if(!Number.isInteger(first)||!Number.isInteger(last)||Math.abs(last-first)>1000)throw Error("Line "+c.line+": CYCLE needs whole-number bounds no more than 1000 apart");if(Object.hasOwn(env,c.name))throw Error("Line "+c.line+": CYCLE variable already exists");for(let n=first;first<=last?n<=last:n>=last;n+=first<=last?1:-1){env[c.name]=n;execute(c.body);if(halted)break}delete env[c.name];continue}if(c.type==="draw"){draw(c);continue}const s=c.raw;let m;
 if((m=s.match(/^ANCHOR\s+(?:(FIXED|ACTIVE)\s+)?([A-Za-z_]\w*)\s*=\s*(.+)$/i))){if(Object.hasOwn(env,m[2]))throw Error("Line "+c.line+": Anchor already exists");env[m[2]]=expression(m[3],env);if((m[1]||"ACTIVE").toUpperCase()==="FIXED"){let set=fixed.get(env);if(!set){set=new Set();fixed.set(env,set)}set.add(m[2])}continue}
 if((m=s.match(/^TRANSMIT\s+(.+)$/i))){const v=expression(m[1],env);log(v===null?"NULL":v);continue}
+if((m=s.match(/^LISTEN\s+([A-Za-z_]\w*)(?:\s+(.+))?$/i))){const promptText=m[2]?String(expression(m[2],env)):"Enter a value for "+m[1];const answer=window.prompt(promptText);if(answer===null)throw Error("Input cancelled for '"+m[1]+"'");if(Object.hasOwn(env,m[1]))throw Error("Line "+c.line+": Anchor already exists");env[m[1]]=answer;log(m[1]+" = "+answer,"ok");continue}
 if((m=s.match(/^SHIFT\s+([\w.]+)\s+TO\s+(.+)$/i))){const parts=m[1].split(".");let o=env;for(let j=0;j<parts.length-1;j++){o=o[parts[j]];if(!o)throw Error("Line "+c.line+": Unknown anchor")}const k=parts.at(-1);if(!Object.hasOwn(o,k))throw Error("Line "+c.line+": Unknown anchor");if(fixed.get(o)?.has(k)||o.__fixed?.has(k))throw Error("Line "+c.line+": Cannot shift FIXED anchor");o[k]=expression(m[2],env);continue}
 if((m=s.match(/^(INCREASE|DECREASE)\s+([\w.]+)\s+BY\s+(.+)$/i))){const parts=m[2].split(".");let o=env;for(let j=0;j<parts.length-1;j++)o=o[parts[j]];const k=parts.at(-1);if(!o||!Object.hasOwn(o,k))throw Error("Line "+c.line+": Unknown anchor");if(fixed.get(o)?.has(k)||o.__fixed?.has(k))throw Error("Line "+c.line+": Cannot change FIXED anchor");const n=Number(expression(m[3],env));if(typeof o[k]!=="number"||!Number.isFinite(n))throw Error("Line "+c.line+": INCREASE/DECREASE requires numbers");o[k]+=m[1].toUpperCase()==="INCREASE"?n:-n;continue}
 if((m=s.match(/^INVOKE\s+([\w]+)$/i))){const ch=env.__channels?.[m[1]];if(!ch)throw Error("Line "+c.line+": Unknown channel '"+m[1]+"'");execute(ch);continue}
