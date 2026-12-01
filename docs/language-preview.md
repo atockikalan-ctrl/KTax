@@ -129,3 +129,41 @@ The first runtime includes left/right movement, jumping, gravity, platform colli
 ## Current limitations
 
 The front-page editor is the general-purpose PULSE workspace. It supports output, anchors and groups, expressions, conditions, repetition, cycles, channels, browser text input, 2D drawing, and the early platformer runtime. The 2D stage is optional; ordinary programs do not need to create a game. The engine is still an early version: parameterized channels, general-purpose keyboard/mouse event handlers, sprite loading, animation timelines, sound, persistent project storage, and a complete standard library are future work. A separate 3D scripting mode is a possible next stage, not part of this release.
+
+
+## Advanced 2D platformer features
+
+The platformer runtime supports multiple named levels, a directional dash, hazards and checkpoints.
+
+```ktax
+GAME "Pulse Rift" SIZE 800, 450
+WORLD GRAVITY 0.68
+PLAYER runner POSITION 40, 360 SIZE 30, 40 COLOR "#67e8f9"
+CONTROL runner LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4.5 JUMP POWER 13
+DASH runner KEY "TAB" SPEED 14 DURATION 9 COOLDOWN 38
+
+LEVEL "First Pulse"
+    PLATFORM POSITION 0, 410 SIZE 235, 40
+    PLATFORM POSITION 315, 410 SIZE 235, 40
+    HAZARD POSITION 145, 385 SIZE 48, 25
+    CHECKPOINT POSITION 485, 360 SIZE 12, 50
+    GOAL POSITION 750, 355 SIZE 24, 55
+END LEVEL
+
+LEVEL "Second Pulse"
+    PLATFORM POSITION 0, 410 SIZE 175, 40
+    PLATFORM POSITION 260, 355 SIZE 145, 18
+    PLATFORM POSITION 485, 300 SIZE 135, 18
+    GOAL POSITION 750, 300 SIZE 24, 55
+END LEVEL
+
+START GAME
+```
+
+- `DASH player KEY "TAB" SPEED 14 DURATION 9 COOLDOWN 38` gives the player a short horizontal burst in the direction they last faced. Duration and cooldown are measured in game frames.
+- `LEVEL "name"` starts a level definition; close it with `END LEVEL`. Each level needs at least one platform and one goal.
+- `HAZARD POSITION x, y SIZE width, height` adds a damaging obstacle. Touching it returns the player to the latest checkpoint.
+- `CHECKPOINT POSITION x, y SIZE width, height` sets the respawn point when touched.
+- Reaching a level's goal loads the next level. Reaching the final goal completes the game.
+
+The current runtime is an early platformer foundation. It has keyboard movement, jumping, gravity, basic platform collision, dash, hazards, checkpoints and sequential level transitions. It does not yet have sprite animation, moving platforms, enemies, sound, save files or a level editor.
