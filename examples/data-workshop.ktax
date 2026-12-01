@@ -1,0 +1,28 @@
+# KTax data workshop
+# Arrays, groups, collection operations and expression helpers.
+
+ANCHOR ACTIVE scores = [18, 42, 27]
+ANCHOR ACTIVE player = {name: "Nova", level: 4, active: TRUE}
+
+TRANSMIT "Player: " + player.name
+TRANSMIT "Starting scores: " + LENGTH(scores)
+
+APPEND scores WITH 35
+INSERT scores AT 1 VALUE 22
+REMOVE scores AT 0
+SORT scores
+
+TRANSMIT "Sorted scores:"
+TRANSMIT scores
+TRANSMIT "Smallest score: " + MIN(scores[0], scores[1], scores[2], scores[3])
+TRANSMIT "Largest score: " + MAX(scores[0], scores[1], scores[2], scores[3])
+
+SHIFT player.level TO player.level + 1
+TRIGGER player.active
+    TRANSMIT player.name + " reached level " + player.level
+OTHERWISE
+    TRANSMIT "Player is inactive"
+END TRIGGER
+
+TRANSMIT "Collection type: " + TYPE(scores)
+TRANSMIT "Contains 35? " + CONTAINS(scores, 35)
