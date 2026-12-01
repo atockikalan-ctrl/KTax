@@ -144,7 +144,40 @@ TRANSMIT "Highest score: " + MAX(scores[0], scores[1], scores[2], scores[3])
 
 SHIFT player.level TO player.level + 1
 TRANSMIT "New level: " + player.level
-TRANSMIT "Data type: " + TYPE(scores)`}];
+TRANSMIT "Data type: " + TYPE(scores)`}];,
+{title:"09 — Real reusable logic",text:"Channels accept parameters and return values. WHILE repeats while a condition is true; EACH visits every item in a collection.",code:`CHANNEL clamp(value, minimum, maximum)
+    TRIGGER value < minimum
+        REPLY minimum
+    OTHERWISE
+        TRIGGER value > maximum
+            REPLY maximum
+        OTHERWISE
+            REPLY value
+        END TRIGGER
+    END TRIGGER
+END CHANNEL
+
+ANCHOR ACTIVE health = clamp(125, 0, 100)
+TRANSMIT "Health: " + health
+
+ANCHOR ACTIVE scores = [12, 25, 18, 40]
+ANCHOR ACTIVE total = 0
+ANCHOR ACTIVE index = 0
+
+WHILE index < LENGTH(scores)
+    INCREASE total BY scores[index]
+    INCREASE index BY 1
+END WHILE
+
+TRANSMIT "Total: " + total
+TRANSMIT "Each score:"
+
+EACH score IN scores
+    TRANSMIT score
+END EACH
+
+ANCHOR ACTIVE average = total / LENGTH(scores)
+TRANSMIT "Average: " + average`}
 const $=id=>document.getElementById(id), editor=$("code"), out=$("console"), canvas=$("stage"),ctx=canvas.getContext("2d");
 editor.value=starter;
 function log(s,cls=""){const d=document.createElement("div");d.textContent=String(s);if(cls)d.className=cls;out.appendChild(d);out.scrollTop=out.scrollHeight}
