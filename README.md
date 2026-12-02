@@ -1,45 +1,53 @@
 # KTax Academy
 
-KTax is an original, browser-first programming language and learning platform. The current preview includes a small interpreter written in JavaScript and an interactive editor in `index.html`.
+KTax is a browser-based Python learning and execution platform. Its PULSE workspace uses **Pyodide**, which runs CPython compiled to WebAssembly, so Python code executes in the browser without a local Python installation.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or installation is required.
+Open `index.html` in a modern browser with an internet connection. The page downloads the Python runtime from the Pyodide CDN when it starts. No local build step is required.
 
-## Current language preview
+## What works in the current preview
 
-Implemented in this first milestone:
+- Run ordinary Python scripts in the browser
+- Open local `.py` files and save editor contents as `.py`
+- Python output and error tracebacks in the console
+- Python `input()` through a browser prompt
+- Python functions, classes, loops, exceptions, comprehensions, and standard language features
+- Pyodide-compatible Python standard-library modules
+- Optional `pulse` graphics helper for drawing on the KTax canvas
+- Beginner Python lessons with runnable examples
 
-- `TRANSMIT` output
-- `ANCHOR ACTIVE` and `ANCHOR FIXED`
-- `ANCHOR GROUP` with fixed and active members
-- Array and group literals, indexed access, and member access
-- Collection operations: `APPEND`, `INSERT`, `REMOVE`, `REVERSE`, and `SORT`
-- Expression built-ins: `LENGTH`, `NUMBER`, `TEXT`, `ROUND`, `FLOOR`, `CEILING`, `ABS`, `MIN`, `MAX`, `RANDOM`, `TYPE`, and `CONTAINS`
-- `SHIFT`, `INCREASE`, and `DECREASE`
-- `TRIGGER`, `OTHERWISE`, and `END TRIGGER`
-- `REPEAT ... TIMES`
-- `CHANNEL`, `INVOKE`, and `END CHANNEL`
-- `HALT`
-- Canvas setup and basic rectangle, circle, and line drawing
-- Downloading editor contents as a `.ktax` file
+Example graphics:
 
-This is an early preview, not the complete language specification. Syntax and behavior may evolve.
+```python
+import pulse
+
+pulse.clear("#101827")
+pulse.rect(60, 60, 180, 110, "#65d9e8")
+pulse.circle(360, 130, 55, "#a78bfa")
+pulse.text(60, 230, "Hello from Python!", "#ffffff", 22)
+```
+
+## Compatibility notes
+
+This is browser Python powered by Pyodide, not a full desktop Python installation. Pure-Python scripts and packages supported by Pyodide are the best fit. Packages that require native operating-system extensions, desktop windows, unrestricted filesystem access, or direct hardware access may not work. Additional packages can be installed in Python using Pyodide's `micropip` where supported.
+
+The browser must be able to download the runtime from the CDN. The first startup can take a little time.
 
 ## Deploy
 
-This is a static website. It can be deployed with GitHub Pages or Cloudflare Pages using the repository root as the build output directory. No framework or build command is needed.
+KTax is a static website and can be deployed through Cloudflare Pages with the repository root as the output directory. No framework or build command is needed.
 
 ## Project structure
 
-- `index.html` — Academy interface, editor, and initial browser interpreter
-- `examples/` — sample KTax programs
-- `docs/` — language notes and roadmap
+- `index.html` — Academy interface, Python editor, Pyodide loader, and browser graphics bridge
+- `examples/` — example Python scripts and older PULSE language prototypes
+- `docs/` — current Python runtime notes and compatibility information
 
-## Roadmap
+## Next steps
 
-1. Stabilize and test the language grammar and runtime.
-2. Add proper functions with parameters and return values, local scopes, and stronger errors.
-3. Expand graphics with animation, keyboard/mouse input, sprites, and sound.
-4. Add lesson content, challenges, project saving, and downloadable projects.
-5. Split the interpreter into maintainable modules and add automated tests.
+1. Test Python runtime startup and common scripts across browsers.
+2. Improve file handling so projects can include multiple Python files.
+3. Add package management and examples for supported libraries.
+4. Expand the graphics helper into a richer 2D creation API.
+5. Add optional interactive input, audio, and game-development tools.
