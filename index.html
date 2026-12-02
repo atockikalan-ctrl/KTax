@@ -256,12 +256,12 @@ async function initializePython(){
   if(!window.loadPyodide){
    await new Promise((resolve,reject)=>{
     const tag=document.createElement("script");
-    tag.src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+    tag.src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js";
     tag.onload=resolve;tag.onerror=()=>reject(Error("Could not load the Python runtime. Check your internet connection and refresh."));
     document.head.appendChild(tag);
    });
   }
-  pyodide=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});
+  pyodide=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"});
   pyodide.setStdout({batched:value=>appendOutput(value)});
   pyodide.setStderr({batched:value=>appendOutput(value,"err")});
   pyodide.setStdin({stdin:()=>{const value=window.prompt("Python input()");return value===null?"":value}});
