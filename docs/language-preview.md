@@ -46,7 +46,7 @@ The browser sandbox also limits filesystem, process, and network access compared
 
 ## Runtime details
 
-- Pyodide version: 0.27.7
+- Pyodide version: 314.0.8
 - Runtime: browser WebAssembly
-- Source: `https://cdn.jsdelivr.net/pyodide/v0.27.7/full/`
+- Source: `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/`
 - No local Python installation or server-side execution is required.
