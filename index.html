@@ -23,161 +23,57 @@ button,a{font:inherit}button{cursor:pointer;color:var(--text);background:#1a2636
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">K</div><div><h1>KTAX</h1><small>THE LANGUAGE OF CREATION</small></div></div><nav class="nav"><button id="navLearn">Academy</button><button id="navEditor">2D Engine</button><button id="download">Save .ktax</button></nav></header>
-<section class="hero"><div class="eyebrow">A NEW WAY TO PROGRAM</div><h2>Learn a language.<br>Build anything.</h2><p>KTax is an original, general-purpose programming language. Write logic, work with values, build reusable routines, draw graphics and create interactive 2D games — all in the editor below. The engine starts automatically when the page loads.</p><div class="chips"><span class="chip">Original PULSE syntax</span><span class="chip">General-purpose engine</span><span class="chip">2D graphics & games</span><span class="chip">No installation</span><span class="chip">.ktax projects</span></div></section>
+<header class="top"><div class="brand"><div class="logo">K</div><div><h1>KTAX</h1><small>PYTHON IN YOUR BROWSER</small></div></div><nav class="nav"><button id="navLearn">Academy</button><button id="navEditor">Python Editor</button><button id="download">Save .py</button></nav></header>
+<section class="hero"><div class="eyebrow">PYTHON POWERED BY PULSE</div><h2>Real Python.<br>Right in your browser.</h2><p>Write Python, paste an existing script, or open a .py file. KTax runs Python in the browser with no local installation. Learn, experiment, and build with a live output console and a graphics canvas.</p><div class="chips"><span class="chip">Real Python runtime</span><span class="chip">Open .py files</span><span class="chip">Standard library</span><span class="chip">Browser graphics</span><span class="chip">No installation</span></div></section>
 <section class="layout" id="playground">
-<div class="panel"><div class="panelhead"><strong>⌘ &nbsp; KTAX 2D ENGINE <span class="muted">/ main.ktax</span></strong><div class="editor-tools"><button id="reset">Reset example</button><button class="primary" id="run">▶ Run KTax</button></div></div>
-<textarea class="editor" id="code" spellcheck="false" aria-label="KTax code editor"></textarea><div class="status"><span id="runstatus">Ready · KTax browser engine</span><span id="linecount">1 line</span></div></div>
+<div class="panel"><div class="panelhead"><strong>⌘ &nbsp; PULSE PYTHON <span class="muted">/ main.py</span></strong><div class="editor-tools"><button id="openFile">Open .py</button><button id="reset">Reset example</button><button class="primary" id="run" disabled>▶ Run Python</button><input id="fileInput" type="file" accept=".py,text/x-python,text/plain" hidden></div></div>
+<textarea class="editor" id="code" spellcheck="false" aria-label="KTax code editor"></textarea><div class="status"><span id="runstatus">Loading Python runtime…</span><span id="linecount">1 line</span></div></div>
 <div class="rightcol">
 <div class="panel"><div class="panelhead"><strong>01 &nbsp; LIVE OUTPUT</strong><button id="clear">Clear</button></div><div class="console" id="console">Your program's output will appear here.</div></div>
 <div class="panel"><div class="panelhead"><strong>02 &nbsp; CREATION STAGE</strong><span class="muted" style="font-size:11px">Canvas preview</span></div><div class="stage"><canvas id="stage" width="640" height="360"></canvas></div></div>
-<div class="panel lessonpanel"><div class="panelhead"><strong>03 &nbsp; LEARN KTAX</strong><span class="muted" style="font-size:11px">Starter path</span></div><div class="lesson"><h3 id="lessonTitle">01 — Your first signal</h3><p id="lessonText">Use TRANSMIT to send text to the output console. Select a lesson to load its example into the editor.</p><div class="lessonlist" id="lessonlist"></div></div></div>
+<div class="panel lessonpanel"><div class="panelhead"><strong>03 &nbsp; LEARN PYTHON</strong><span class="muted" style="font-size:11px">Starter path</span></div><div class="lesson"><h3 id="lessonTitle">01 — Your first signal</h3><p id="lessonText">Use TRANSMIT to send text to the output console. Select a lesson to load its example into the editor.</p><div class="lessonlist" id="lessonlist"></div></div></div>
 </div></section>
-<h3 class="sectiontitle">Made to create, not just calculate.</h3><section class="cards"><article class="mini">✦ <b>Programs</b><p>Work with values, decisions, repetition and reusable channels.</p></article><article class="mini">▧ <b>Graphics & games</b><p>Draw on a canvas and build toward interactive experiences.</p></article><article class="mini">⌁ <b>Learn by doing</b><p>Every lesson has runnable code you can change and experiment with.</p></article></section>
+<h3 class="sectiontitle">Python, without the installation.</h3><section class="cards"><article class="mini">✦ <b>Real Python</b><p>Functions, classes, loops, exceptions, collections and familiar Python syntax.</p></article><article class="mini">▧ <b>Create visually</b><p>Use the built-in pulse graphics helper to draw on the live canvas.</p></article><article class="mini">⌁ <b>Bring your scripts</b><p>Open Python files and run them in the browser using WebAssembly.</p></article></section>
 <footer class="foot">KTax Academy · Early development preview · The language and engine are evolving.</footer>
 </main>
 <script>
 "use strict";
-const starter = `# KTax runs general-purpose PULSE programs.
-TRANSMIT "Welcome to KTax!"
-TRANSMIT "This is your workspace. Make anything."
+const starter = `# Normal Python runs here.
+name = "KTax"
+score = 10
 
-ANCHOR ACTIVE creator = "You"
-ANCHOR ACTIVE score = 10
-INCREASE score BY 5
+def greet(person):
+    return f"Hello, {person}!"
 
-CHANNEL announce
-    TRANSMIT "Hello, " + creator
-    TRANSMIT "Your score is " + score
-END CHANNEL
+print(greet("Python"))
+print(f"Welcome to {name}!")
+print("Score:", score + 5)
 
-INVOKE announce
+# Standard Python collections, loops and functions.
+numbers = [4, 8, 15, 16, 23, 42]
+print("Total:", sum(numbers))
+print("Largest:", max(numbers))
 
-CYCLE pulse FROM 1 TO 4
-    TRANSMIT "Pulse " + pulse
-END CYCLE
+for number in numbers:
+    print("Number:", number)
 
-TRIGGER score >= 15
-    TRANSMIT "Condition passed!"
-OTHERWISE
-    TRANSMIT "Try again!"
-END TRIGGER
-
-# The 2D stage is optional: use it for graphics and games.
-CANVAS art SIZE 640, 360
-DRAW RECTANGLE
-    POSITION 70, 70
-    SIZE 180, 110
-    COLOR "#67e8f9"
-END DRAW
-DRAW CIRCLE
-    POSITION 360, 170
-    SIZE 90
-    COLOR "#a78bfa"
-END DRAW
+# Optional KTax graphics: import pulse to draw on the stage.
+import pulse
+pulse.clear("#101827")
+pulse.rect(55, 55, 180, 110, "#65d9e8")
+pulse.circle(350, 150, 58, "#a78bfa")
+pulse.text(55, 225, "Python is running in KTax!", "#ffffff", 22)
 `;
 const lessons=[
-{title:"01 — Your first signal",text:"TRANSMIT sends a message to the output console.",code:'TRANSMIT "Hello, world!"\nTRANSMIT "I am learning KTax."'},
-{title:"02 — Anchors",text:"ANCHOR creates a value. ACTIVE values can change; FIXED values stay constant.",code:'ANCHOR FIXED title = "KTax Academy"\nANCHOR ACTIVE points = 25\nTRANSMIT title\nTRANSMIT points\nINCREASE points BY 10\nTRANSMIT points'},
-{title:"03 — Make a decision",text:"TRIGGER checks a condition. OTHERWISE runs when the condition is not met.",code:'ANCHOR ACTIVE energy = 80\n\nTRIGGER energy > 50\n    TRANSMIT "Ready to go!"\nOTHERWISE\n    TRANSMIT "Recharge first."\nEND TRIGGER'},
-{title:"04 — Repeat a signal",text:"REPEAT runs the instructions inside its block a chosen number of times.",code:'REPEAT 4 TIMES\n    TRANSMIT "Pulse!"\nEND REPEAT'},
-{title:"05 — Draw something",text:"CANVAS creates a drawing area. DRAW commands add shapes to the stage.",code:'CANVAS art SIZE 640, 360\nDRAW RECTANGLE\n    POSITION 70, 70\n    SIZE 180, 110\n    COLOR "#67e8f9"\nEND DRAW\nDRAW CIRCLE\n    POSITION 360, 170\n    SIZE 90\n    COLOR "#a78bfa"\nEND DRAW'},
-{title:"06 — Build a platformer",text:"Create a playable game with gravity, platforms, keyboard controls and a finish point.",code:'GAME "Pulse Jumper" SIZE 800, 450\nWORLD GRAVITY 0.65\nWORLD BACKGROUND "#111a27"\nPLAYER hero POSITION 55, 330 SIZE 30, 40 COLOR "#65d9e8"\nPLATFORM POSITION 0, 410 SIZE 800, 40 COLOR "#53677f"\nPLATFORM POSITION 190, 335 SIZE 145, 18 COLOR "#53677f"\nPLATFORM POSITION 390, 270 SIZE 145, 18 COLOR "#53677f"\nPLATFORM POSITION 585, 205 SIZE 150, 18 COLOR "#53677f"\nGOAL POSITION 690, 155 SIZE 24, 50 COLOR "#8ee0ad"\nCONTROL hero LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4 JUMP POWER 13\nSTART GAME'},
-{title:"07 — Dash through levels",text:"Tab dash, avoid hazards, hit checkpoints and clear multiple levels. This loads a compact two-stage challenge.",code:`# PULSE RIFT — a three-level dash platformer
-# Move with A and D, jump with SPACE, dash with TAB.
-# Dash carries you in the direction you last faced.
-
-GAME "PULSE RIFT" SIZE 800, 450
-WORLD GRAVITY 0.68
-WORLD BACKGROUND "#101827"
-
-PLAYER runner POSITION 40, 360 SIZE 30, 40 COLOR "#67e8f9"
-CONTROL runner LEFT "A" RIGHT "D" JUMP "SPACE" SPEED 4.5 JUMP POWER 13
-DASH runner KEY "TAB" SPEED 14 DURATION 9 COOLDOWN 38
-
-LEVEL "01 — The First Pulse"
-    PLATFORM POSITION 0, 410 SIZE 235, 40 COLOR "#52677f"
-    PLATFORM POSITION 315, 410 SIZE 235, 40 COLOR "#52677f"
-    PLATFORM POSITION 635, 410 SIZE 165, 40 COLOR "#52677f"
-    PLATFORM POSITION 255, 345 SIZE 100, 16 COLOR "#657f9b"
-    PLATFORM POSITION 465, 315 SIZE 105, 16 COLOR "#657f9b"
-    HAZARD POSITION 145, 385 SIZE 48, 25 COLOR "#ff647c"
-    HAZARD POSITION 390, 385 SIZE 55, 25 COLOR "#ff647c"
-    CHECKPOINT POSITION 485, 360 SIZE 12, 50 COLOR "#f5d76e"
-    GOAL POSITION 750, 355 SIZE 24, 55 COLOR "#8ee0ad"
-END LEVEL
-
-LEVEL "02 — Broken Skyline"
-    PLATFORM POSITION 0, 410 SIZE 175, 40 COLOR "#52677f"
-    PLATFORM POSITION 260, 355 SIZE 145, 18 COLOR "#657f9b"
-    PLATFORM POSITION 485, 300 SIZE 135, 18 COLOR "#657f9b"
-    PLATFORM POSITION 665, 355 SIZE 135, 95 COLOR "#52677f"
-    HAZARD POSITION 115, 385 SIZE 45, 25 COLOR "#ff647c"
-    HAZARD POSITION 520, 275 SIZE 60, 25 COLOR "#ff647c"
-    CHECKPOINT POSITION 505, 250 SIZE 12, 50 COLOR "#f5d76e"
-    GOAL POSITION 750, 300 SIZE 24, 55 COLOR "#8ee0ad"
-END LEVEL
-
-LEVEL "03 — The Last Signal"
-    PLATFORM POSITION 0, 410 SIZE 155, 40 COLOR "#52677f"
-    PLATFORM POSITION 225, 355 SIZE 115, 18 COLOR "#657f9b"
-    PLATFORM POSITION 415, 300 SIZE 115, 18 COLOR "#657f9b"
-    PLATFORM POSITION 600, 245 SIZE 200, 205 COLOR "#52677f"
-    HAZARD POSITION 95, 385 SIZE 45, 25 COLOR "#ff647c"
-    HAZARD POSITION 265, 330 SIZE 45, 25 COLOR "#ff647c"
-    HAZARD POSITION 455, 275 SIZE 45, 25 COLOR "#ff647c"
-    CHECKPOINT POSITION 625, 195 SIZE 12, 50 COLOR "#f5d76e"
-    GOAL POSITION 750, 190 SIZE 24, 55 COLOR "#8ee0ad"
-END LEVEL
-
-START GAME`}
-,
-{title:"08 — Collections & data",text:"Arrays hold lists of values. Groups hold named properties. Use APPEND, INSERT, REMOVE, SORT, and built-in functions to work with data.",code:`ANCHOR ACTIVE scores = [18, 42, 27]
-ANCHOR ACTIVE player = {name: "Nova", level: 4}
-
-APPEND scores WITH 35
-SORT scores
-
-TRANSMIT player.name
-TRANSMIT "There are " + LENGTH(scores) + " scores."
-TRANSMIT "Highest score: " + MAX(scores[0], scores[1], scores[2], scores[3])
-
-SHIFT player.level TO player.level + 1
-TRANSMIT "New level: " + player.level
-TRANSMIT "Data type: " + TYPE(scores)`}];,
-{title:"09 — Real reusable logic",text:"Channels accept parameters and return values. WHILE repeats while a condition is true; EACH visits every item in a collection.",code:`CHANNEL clamp(value, minimum, maximum)
-    TRIGGER value < minimum
-        REPLY minimum
-    OTHERWISE
-        TRIGGER value > maximum
-            REPLY maximum
-        OTHERWISE
-            REPLY value
-        END TRIGGER
-    END TRIGGER
-END CHANNEL
-
-ANCHOR ACTIVE health = clamp(125, 0, 100)
-TRANSMIT "Health: " + health
-
-ANCHOR ACTIVE scores = [12, 25, 18, 40]
-ANCHOR ACTIVE total = 0
-ANCHOR ACTIVE index = 0
-
-WHILE index < LENGTH(scores)
-    INCREASE total BY scores[index]
-    INCREASE index BY 1
-END WHILE
-
-TRANSMIT "Total: " + total
-TRANSMIT "Each score:"
-
-EACH score IN scores
-    TRANSMIT score
-END EACH
-
-ANCHOR ACTIVE average = total / LENGTH(scores)
-TRANSMIT "Average: " + average`}
+{title:"01 — Hello, Python",text:"This is real Python syntax. Use print() to display output.",code:'print("Hello, world!")\nprint("Python is running in my browser.")'},
+{title:"02 — Variables & values",text:"Python variables store text, numbers, and other values. You do not need to declare their types first.",code:'name = "KTax"\nscore = 25\nscore += 10\n\nprint(name)\nprint("Score:", score)\nprint(type(score))'},
+{title:"03 — Decisions",text:"Use if, elif and else to choose what your program does.",code:'energy = 80\n\nif energy >= 75:\n    print("Ready to go!")\nelif energy >= 30:\n    print("Getting tired.")\nelse:\n    print("Recharge first.")'},
+{title:"04 — Loops",text:"for and while repeat code. range() creates a sequence of numbers.",code:'for number in range(1, 6):\n    print("Pulse", number)\n\ncount = 3\nwhile count > 0:\n    print("Countdown:", count)\n    count -= 1'},
+{title:"05 — Functions",text:"Functions package reusable logic. return sends a value back to the caller.",code:'def calculate_damage(power, bonus=0):\n    return power * 2 + bonus\n\nresult = calculate_damage(12, bonus=5)\nprint("Damage:", result)'},
+{title:"06 — Lists & dictionaries",text:"Python has powerful built-in collections for storing and organizing data.",code:'player = {"name": "Nova", "level": 4, "hp": 100}\ninventory = ["sword", "potion", "key"]\n\nplayer["level"] += 1\ninventory.append("shield")\n\nprint(player)\nprint(inventory)\nprint("Items:", len(inventory))'},
+{title:"07 — Draw with Python",text:"KTax includes a tiny optional graphics helper. The language itself is still ordinary Python.",code:'import pulse\n\npulse.clear("#101827")\npulse.rect(60, 70, 180, 110, "#65d9e8")\npulse.circle(360, 125, 55, "#a78bfa")\npulse.text(60, 230, "Made with Python!", "#ffffff", 24)'},
+{title:"08 — A mini game scene",text:"Use Python variables and functions to draw a simple scene on the KTax canvas.",code:'import pulse\n\nWIDTH, HEIGHT = 640, 360\npulse.clear("#101827")\n\ndef platform(x, y, width):\n    pulse.rect(x, y, width, 18, "#647b98")\n\n# Sky platforms\nplatform(35, 285, 190)\nplatform(260, 225, 145)\nplatform(450, 165, 150)\n\n# Player and goal\npulse.rect(75, 245, 28, 40, "#65d9e8")\npulse.rect(555, 105, 18, 60, "#8ee0ad")\npulse.text(35, 45, "PULSE RUNNER", "#ffffff", 24)\npulse.text(35, 75, "A Python-made game scene", "#a8b8cc", 14)'}
+];
 const $=id=>document.getElementById(id), editor=$("code"), out=$("console"), canvas=$("stage"),ctx=canvas.getContext("2d");
 editor.value=starter;
 function log(s,cls=""){const d=document.createElement("div");d.textContent=String(s);if(cls)d.className=cls;out.appendChild(d);out.scrollTop=out.scrollHeight}
@@ -330,5 +226,82 @@ if(/^CANVAS\s+\w+\s+SIZE\s+\d+\s*,\s*\d+$/i.test(s)){const z=s.match(/SIZE\s+(\d
 throw Error("Line "+c.line+": I don't recognize '"+s+"'")}}
 function draw(c){const p=c.props,xy=(p.POSITION||"0, 0").split(",").map(Number),sz=(p.SIZE||"50").split(",").map(Number);ctx.fillStyle=p.COLOR||"#67e8f9";ctx.strokeStyle=ctx.fillStyle;const x=xy[0],y=xy[1];if(!Number.isFinite(x)||!Number.isFinite(y))throw Error("Line "+c.line+": Invalid POSITION");if(c.shape==="RECTANGLE"){ctx.fillRect(x,y,sz[0],sz[1]??sz[0])}else if(c.shape==="CIRCLE"){ctx.beginPath();ctx.arc(x,y,sz[0],0,Math.PI*2);ctx.fill()}else if(c.shape==="LINE"){ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(sz[0],sz[1]);ctx.stroke()}else throw Error("Line "+c.line+": Unknown shape "+c.shape)}
 try{const parsed=block(0);if(parsed.stop)throw Error("Unexpected "+parsed.stop);execute(parsed.cmds);$("runstatus").textContent=currentGame&&currentGame.running?"Running · "+currentGame.name:"Finished · "+steps+" steps";if(!(currentGame&&currentGame.running))log("— Program finished —","ok")}catch(e){$("runstatus").textContent="Stopped · error";log("KTax error: "+e.message,"err")}}
-$("run").onclick=()=>runProgram(editor.value);$("clear").onclick=()=>out.textContent="";$("reset").onclick=()=>{editor.value=starter;updateCount()};$("download").onclick=()=>{const b=new Blob([editor.value],{type:"text/plain"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="my-project.ktax";a.click();URL.revokeObjectURL(u)};$("navEditor").onclick=()=>$("code").focus();$("navLearn").onclick=()=>$("lessonTitle").scrollIntoView({behavior:"smooth",block:"center"});function updateCount(){$("linecount").textContent=editor.value.split("\n").length+" lines"}editor.addEventListener("input",updateCount);editor.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText("    ",a,b,"end")}});lessons.forEach((l,i)=>{const b=document.createElement("button");b.className="lessonitem"+(i===0?" active":"");b.innerHTML="<b>"+l.title+"</b><span>Load lesson example →</span>";b.onclick=()=>{document.querySelectorAll(".lessonitem").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("lessonTitle").textContent=l.title;$("lessonText").textContent=l.text;editor.value=l.code;updateCount()};$("lessonlist").appendChild(b)});updateCount();clearStage();runProgram(starter);
-</script></body></html>
+let pyodide=null,pythonReady=false;
+function setStatus(message){$("runstatus").textContent=message}
+function appendOutput(value,kind=""){log(value,kind)}
+function drawPulseRect(x,y,w,h,color){ctx.fillStyle=String(color||"#65d9e8");ctx.fillRect(Number(x),Number(y),Number(w),Number(h))}
+function drawPulseCircle(x,y,r,color){ctx.fillStyle=String(color||"#a78bfa");ctx.beginPath();ctx.arc(Number(x),Number(y),Number(r),0,Math.PI*2);ctx.fill()}
+function drawPulseText(x,y,value,color,size){ctx.fillStyle=String(color||"#ffffff");ctx.font=Number(size||18)+"px system-ui";ctx.fillText(String(value),Number(x),Number(y))}
+function setupPulseGraphics(){
+ pyodide.globals.set("pulse_rect",drawPulseRect);
+ pyodide.globals.set("pulse_circle",drawPulseCircle);
+ pyodide.globals.set("pulse_text",drawPulseText);
+ pyodide.globals.set("pulse_clear",(color)=>{ctx.fillStyle=String(color||"#111a2b");ctx.fillRect(0,0,canvas.width,canvas.height)});
+ pyodide.runPython(`import sys, types
+pulse = types.ModuleType("pulse")
+def rect(x, y, width, height, color="#65d9e8"):
+    pulse_rect(x, y, width, height, color)
+def circle(x, y, radius, color="#a78bfa"):
+    pulse_circle(x, y, radius, color)
+def text(x, y, value, color="#ffffff", size=18):
+    pulse_text(x, y, str(value), color, size)
+def clear(color="#111a2b"):
+    pulse_clear(color)
+pulse.rect, pulse.circle, pulse.text, pulse.clear = rect, circle, text, clear
+sys.modules["pulse"] = pulse`);
+}
+async function initializePython(){
+ setStatus("Loading Python runtime…");
+ try{
+  if(!window.loadPyodide){
+   await new Promise((resolve,reject)=>{
+    const tag=document.createElement("script");
+    tag.src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+    tag.onload=resolve;tag.onerror=()=>reject(Error("Could not load the Python runtime. Check your internet connection and refresh."));
+    document.head.appendChild(tag);
+   });
+  }
+  pyodide=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});
+  pyodide.setStdout({batched:value=>appendOutput(value)});
+  pyodide.setStderr({batched:value=>appendOutput(value,"err")});
+  pyodide.setStdin({stdin:()=>{const value=window.prompt("Python input()");return value===null?"":value}});
+  setupPulseGraphics();
+  pythonReady=true;$("run").disabled=false;
+  setStatus("Ready · Python runtime loaded");
+  appendOutput("Python is ready. Run your script!","ok");
+ }catch(error){setStatus("Python runtime failed to load");appendOutput(error.message,"err")}
+}
+async function runPython(){
+ if(!pythonReady){appendOutput("Python is still loading. Please wait.","err");return}
+ if(currentGame&&currentGame.running){currentGame.running=false;if(activeGameFrame)cancelAnimationFrame(activeGameFrame);activeGameFrame=0}
+ out.textContent="";clearStage();$("run").disabled=true;setStatus("Running Python…");
+ try{
+  await pyodide.runPythonAsync(editor.value);
+  setStatus("Finished · Python");
+  appendOutput("— Program finished —","ok");
+ }catch(error){setStatus("Stopped · Python error");appendOutput(error.message||String(error),"err")}
+ finally{$("run").disabled=false}
+}
+$("run").onclick=runPython;
+$("clear").onclick=()=>out.textContent="";
+$("reset").onclick=()=>{editor.value=starter;updateCount();clearStage()};
+$("openFile").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{editor.value=await file.text();updateCount();setStatus("Loaded · "+file.name);$("code").focus()}
+ catch(error){appendOutput("Could not open file: "+error.message,"err")}
+ event.target.value="";
+};
+$("download").onclick=()=>{const blob=new Blob([editor.value],{type:"text/x-python"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="main.py";a.click();URL.revokeObjectURL(url)};
+$("navEditor").onclick=()=>$("code").focus();
+$("navLearn").onclick=()=>$("lessonTitle").scrollIntoView({behavior:"smooth",block:"center"});
+function updateCount(){$("linecount").textContent=editor.value.split("\n").length+" lines"}
+editor.addEventListener("input",updateCount);
+editor.addEventListener("keydown",event=>{if(event.key==="Tab"){event.preventDefault();const a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText("    ",a,b,"end")}});
+lessons.forEach((lesson,index)=>{
+ const button=document.createElement("button");button.className="lessonitem"+(index===0?" active":"");
+ button.innerHTML="<b>"+lesson.title+"</b><span>Load lesson example →</span>";
+ button.onclick=()=>{document.querySelectorAll(".lessonitem").forEach(item=>item.classList.remove("active"));button.classList.add("active");$("lessonTitle").textContent=lesson.title;$("lessonText").textContent=lesson.text;editor.value=lesson.code;updateCount();clearStage()};
+ $("lessonlist").appendChild(button);
+});
+editor.value=starter;updateCount();clearStage();initializePython();</script></body></html>
